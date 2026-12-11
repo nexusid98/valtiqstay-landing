@@ -1,15 +1,8 @@
--- ValtiqStay security hardening.
--- Non-destructive to guest/hotel records. Moves the currently unused Alloggiati
--- credential column into a non-exposed schema, strengthens guest session RPCs,
--- and tightens grants, RLS and missing FK indexes.
-
+-- ValtiqStay security hardening: non-destructive to stay, guest and document data.
 BEGIN;
-
--- Keep integration credentials outside the exposed public schema.
 CREATE SCHEMA IF NOT EXISTS private;
 REVOKE ALL ON SCHEMA private FROM PUBLIC, anon, authenticated;
 GRANT USAGE ON SCHEMA private TO service_role;
-
 CREATE TABLE IF NOT EXISTS private.hotel_secrets (
   hotel_id uuid PRIMARY KEY REFERENCES public.hotels(id) ON DELETE CASCADE,
   alloggiati_credentials jsonb,
@@ -18,23 +11,13 @@ CREATE TABLE IF NOT EXISTS private.hotel_secrets (
 ALTER TABLE private.hotel_secrets ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE private.hotel_secrets FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE private.hotel_secrets TO service_role;
-
-INSERT INTO private.hotel_secrets (hotel_id, alloggiati_credentials)
-SELECT id, alloggiati_credentials
-FROM public.hotels
-WHERE alloggiati_credentials IS NOT NULL
-ON CONFLICT (hotel_id) DO UPDATE
-SET alloggiati_credentials = EXCLUDED.alloggiati_credentials,
-    updated_at = now();
-
+INSERT INTO private.hotel_secrets(hotel_id,alloggiati_credentials)
+SELECT id,alloggiati_credentials FROM public.hotels WHERE alloggiati_credentials IS NOT NULL
+ON CONFLICT(hotel_id) DO UPDATE SET alloggiati_credentials=EXCLUDED.alloggiati_credentials,updated_at=now();
 ALTER TABLE public.hotels DROP COLUMN IF EXISTS alloggiati_credentials;
 
--- Public guest endpoint: return an explicit allowlist, never whole hotel rows.
 CREATE OR REPLACE FUNCTION public.get_stay_by_session_token(p_token text)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = ''
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
 AS $function$
 DECLARE
   v_stay_id uuid;
@@ -45,80 +28,41 @@ BEGIN
   IF p_token IS NULL OR length(p_token) > 128 THEN
     RETURN jsonb_build_object('error', 'invalid_token');
   END IF;
-
-  SELECT stay_id, status, expires_at
-    INTO v_stay_id, v_status, v_expires_at
-  FROM public.checkin_sessions
-  WHERE token = p_token;
-
-  IF NOT FOUND THEN
-    RETURN jsonb_build_object('error', 'invalid_token');
-  END IF;
-
+  SELECT stay_id, status, expires_at INTO v_stay_id, v_status, v_expires_at
+  FROM public.checkin_sessions WHERE token = p_token;
+  IF NOT FOUND THEN RETURN jsonb_build_object('error', 'invalid_token'); END IF;
   IF v_status = 'expired' OR v_expires_at < now() THEN
     RETURN jsonb_build_object('error', 'expired_token');
   END IF;
-
   IF v_status = 'submitted' THEN
     RETURN jsonb_build_object('error', 'already_submitted');
   END IF;
 
   SELECT jsonb_build_object(
     'stay', jsonb_build_object(
-      'id', s.id,
-      'hotel_id', s.hotel_id,
-      'arrival_date', s.arrival_date,
-      'departure_date', s.departure_date,
-      'room_label', s.room_label,
-      'booking_ref', s.booking_ref,
-      'status', s.status,
-      'created_at', s.created_at
+      'id',s.id,'hotel_id',s.hotel_id,'arrival_date',s.arrival_date,
+      'departure_date',s.departure_date,'room_label',s.room_label,
+      'booking_ref',s.booking_ref,'status',s.status,'created_at',s.created_at
     ),
     'hotel', jsonb_build_object(
-      'id', h.id,
-      'slug', h.slug,
-      'name', h.name,
-      'logo_url', h.logo_url,
-      'hero_url', h.hero_url,
-      'accent_navy', h.accent_navy,
-      'accent_gold', h.accent_gold,
-      'accent_champagne', h.accent_champagne,
-      'locale', h.locale,
-      'doc_retention_days', h.doc_retention_days,
-      'created_at', h.created_at,
-      'updated_at', h.updated_at
+      'id',h.id,'slug',h.slug,'name',h.name,'logo_url',h.logo_url,
+      'hero_url',h.hero_url,'accent_navy',h.accent_navy,'accent_gold',h.accent_gold,
+      'accent_champagne',h.accent_champagne,'locale',h.locale,
+      'doc_retention_days',h.doc_retention_days,'created_at',h.created_at,'updated_at',h.updated_at
     ),
-    'guests', (
-      SELECT jsonb_agg(jsonb_build_object(
-        'id', g.id,
-        'stay_id', g.stay_id,
-        'hotel_id', g.hotel_id,
-        'is_lead', g.is_lead,
-        'first_name', g.first_name,
-        'last_name', g.last_name,
-        'birth_date', g.birth_date,
-        'birth_place', g.birth_place,
-        'nationality', g.nationality,
-        'doc_type', g.doc_type,
-        'doc_number', g.doc_number,
-        'doc_issuing_country', g.doc_issuing_country,
-        'doc_expiry_date', g.doc_expiry_date,
-        'created_at', g.created_at
-      ) ORDER BY g.created_at)
-      FROM public.guests g
-      WHERE g.stay_id = v_stay_id
-    )
-  )
-  INTO v_result
-  FROM public.stays s
-  JOIN public.hotels h ON h.id = s.hotel_id
-  WHERE s.id = v_stay_id;
-
+    'guests',(SELECT jsonb_agg(jsonb_build_object(
+      'id',g.id,'stay_id',g.stay_id,'hotel_id',g.hotel_id,'is_lead',g.is_lead,
+      'first_name',g.first_name,'last_name',g.last_name,'birth_date',g.birth_date,
+      'birth_place',g.birth_place,'nationality',g.nationality,'doc_type',g.doc_type,
+      'doc_number',g.doc_number,'doc_issuing_country',g.doc_issuing_country,
+      'doc_expiry_date',g.doc_expiry_date,'created_at',g.created_at
+    ) ORDER BY g.created_at) FROM public.guests g WHERE g.stay_id=v_stay_id)
+  ) INTO v_result
+  FROM public.stays s JOIN public.hotels h ON h.id=s.hotel_id
+  WHERE s.id=v_stay_id;
   RETURN v_result;
 END;
 $function$;
-
--- Increase newly issued bearer-token entropy from 32 bits to approximately 244 bits.
 CREATE OR REPLACE FUNCTION public.create_checkin_session(p_arrival_date date, p_departure_date date, p_room_label text DEFAULT NULL::text, p_booking_ref text DEFAULT NULL::text, p_expires_hours integer DEFAULT 48)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -227,10 +171,7 @@ AS $function$
                                                                                                                                                                                                                                                                                                                                                                           'link_path',  '/' || COALESCE(v_hotel_locale, 'it') || '/c/' || v_token
                                                                                                                                                                                                                                                                                                                                                                             );
                                                                                                                                                                                                                                                                                                                                                                             END;
-                                                                                                                                                                                                                                                                                                                                                                            $function$
-
-
--- Serialize guest entry/submission against concurrent requests.
+                                                                                                                                                                                                                                                                                                                                                                            $function$;
 CREATE OR REPLACE FUNCTION public.start_checkin_session(p_token text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -268,8 +209,7 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'status', 'in_progress');
 END;
-$function$
-
+$function$;
 CREATE OR REPLACE FUNCTION public.submit_checkin_session(p_token text, p_guests jsonb, p_documents jsonb, p_upsells jsonb, p_consent jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -322,7 +262,6 @@ BEGIN
     RETURN jsonb_build_object('error', 'already_submitted');
   END IF;
 
-  -- Validate payload shape and bound the work a public bearer-token RPC can trigger.
   IF jsonb_typeof(COALESCE(p_guests, '[]'::jsonb)) IS DISTINCT FROM 'array'
      OR jsonb_typeof(COALESCE(p_documents, '[]'::jsonb)) IS DISTINCT FROM 'array'
      OR jsonb_typeof(COALESCE(p_upsells, '[]'::jsonb)) IS DISTINCT FROM 'array'
@@ -408,7 +347,7 @@ BEGIN
     END IF;
     IF NULLIF(v_doc->>'storage_path', '') IS NULL
        OR v_doc->>'storage_path' NOT LIKE v_hotel_id::text || '/%'
-       OR position('..' in v_doc->>'storage_path') > 0
+       OR position('..' in (v_doc->>'storage_path')) > 0
        OR length(v_doc->>'storage_path') > 512 THEN
       CONTINUE;
     END IF;
@@ -491,70 +430,40 @@ BEGIN
   );
 EXCEPTION
   WHEN OTHERS THEN
-    -- Do not return internal SQL errors to an unauthenticated guest.
+    -- Do not disclose internal database errors to an unauthenticated caller.
     RETURN jsonb_build_object('error', 'invalid_data');
 END;
-$function$
+$function$;
 
-
--- Remove direct table access from anon; guest operations remain available only
--- through the narrowly scoped SECURITY DEFINER RPCs below.
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, anon;
-
--- Reassert intended RPC audience. Guest RPCs are explicit public API endpoints;
--- staff-only helpers and session creation are never callable by anon/PUBLIC.
 REVOKE ALL ON FUNCTION public.get_stay_by_session_token(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_stay_by_session_token(text) TO anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION public.get_hotel_upsells(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_hotel_upsells(text) TO anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION public.start_checkin_session(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.start_checkin_session(text) TO anon, authenticated, service_role;
-REVOKE ALL ON FUNCTION public.submit_checkin_session(text, jsonb, jsonb, jsonb, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_checkin_session(text, jsonb, jsonb, jsonb, jsonb) TO anon, authenticated, service_role;
-
-REVOKE ALL ON FUNCTION public.create_checkin_session(date, date, text, text, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.create_checkin_session(date, date, text, text, integer) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.submit_checkin_session(text,jsonb,jsonb,jsonb,jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.submit_checkin_session(text,jsonb,jsonb,jsonb,jsonb) TO anon, authenticated, service_role;
+REVOKE ALL ON FUNCTION public.create_checkin_session(date,date,text,text,integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.create_checkin_session(date,date,text,text,integer) TO authenticated, service_role;
 REVOKE ALL ON FUNCTION public.current_hotel_id() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.current_hotel_id() TO authenticated, service_role;
 REVOKE ALL ON FUNCTION public.current_profile_role() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.current_profile_role() TO authenticated, service_role;
 
--- An audit event must belong to the authenticated caller's hotel and identity.
 DROP POLICY IF EXISTS audit_logs_staff_insert ON public.audit_logs;
-CREATE POLICY audit_logs_staff_insert ON public.audit_logs
-FOR INSERT TO authenticated
-WITH CHECK (
-  hotel_id = (SELECT public.current_hotel_id())
-  AND actor_id = (SELECT auth.uid())
-);
-
--- Avoid per-row re-evaluation of auth.uid() in these policies.
+CREATE POLICY audit_logs_staff_insert ON public.audit_logs FOR INSERT TO authenticated
+WITH CHECK (hotel_id=(SELECT public.current_hotel_id()) AND actor_id=(SELECT auth.uid()));
 DROP POLICY IF EXISTS profiles_self_delete ON public.profiles;
-CREATE POLICY profiles_self_delete ON public.profiles
-FOR DELETE TO authenticated
-USING (id = (SELECT auth.uid()));
-
--- Use role targeting rather than deprecated auth.role() checks.
+CREATE POLICY profiles_self_delete ON public.profiles FOR DELETE TO authenticated
+USING (id=(SELECT auth.uid()));
 DROP POLICY IF EXISTS staff_access_documents ON storage.objects;
-CREATE POLICY staff_access_documents ON storage.objects
-FOR ALL TO authenticated
-USING (
-  bucket_id = 'documents'
-  AND (storage.foldername(name))[1] = (SELECT public.current_hotel_id())::text
-)
-WITH CHECK (
-  bucket_id = 'documents'
-  AND (storage.foldername(name))[1] = (SELECT public.current_hotel_id())::text
-);
+CREATE POLICY staff_access_documents ON storage.objects FOR ALL TO authenticated
+USING (bucket_id='documents' AND (storage.foldername(name))[1]=(SELECT public.current_hotel_id())::text)
+WITH CHECK (bucket_id='documents' AND (storage.foldername(name))[1]=(SELECT public.current_hotel_id())::text);
 
--- Add covering indexes for foreign keys flagged by the live advisor.
-CREATE INDEX IF NOT EXISTS idx_audit_logs_actor_id
-  ON public.audit_logs(actor_id);
-CREATE INDEX IF NOT EXISTS idx_checkin_sessions_hotel_id
-  ON public.checkin_sessions(hotel_id);
-CREATE INDEX IF NOT EXISTS idx_consents_hotel_id
-  ON public.consents(hotel_id);
-CREATE INDEX IF NOT EXISTS idx_upsell_requests_item_id
-  ON public.upsell_requests(item_id);
-
+CREATE INDEX IF NOT EXISTS idx_audit_logs_actor_id ON public.audit_logs(actor_id);
+CREATE INDEX IF NOT EXISTS idx_checkin_sessions_hotel_id ON public.checkin_sessions(hotel_id);
+CREATE INDEX IF NOT EXISTS idx_consents_hotel_id ON public.consents(hotel_id);
+CREATE INDEX IF NOT EXISTS idx_upsell_requests_item_id ON public.upsell_requests(item_id);
 COMMIT;
