@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckinError, fetchSession, startSession } from "@/lib/checkin/api";
 import { useCheckInStore } from "@/lib/checkin-store";
 import type { CheckinErrorCode } from "@/lib/checkin/types";
