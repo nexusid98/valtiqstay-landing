@@ -45,11 +45,7 @@ const ISSUING_COUNTRIES: Array<[string, string]> = [
 
 /** Client-side reference for guests not yet persisted (no DB id yet). */
 function makeGuestRef(): string {
-  const random =
-    typeof crypto !== "undefined" && "randomUUID" in crypto
-      ? crypto.randomUUID()
-      : Math.random().toString(36).slice(2);
-  return `pending-${random}`;
+  return `pending-${crypto.randomUUID()}`;
 }
 
 export function DocumentStep({ onValidChange }: { onValidChange: (valid: boolean) => void }) {
@@ -128,7 +124,6 @@ export function DocumentStep({ onValidChange }: { onValidChange: (valid: boolean
           const prefix = `doc-${index}`;
           const isUploading = uploadingIndex === index;
           const hasError = uploadErrorIndex === index;
-          const isDone = guest.document.upload_state === "done";
           return (
             <section
               key={guest.id ?? `new-doc-${index}`}
@@ -244,7 +239,7 @@ export function DocumentStep({ onValidChange }: { onValidChange: (valid: boolean
                   >
                     <input
                       type="file"
-                      accept="image/*,.pdf"
+                      accept="image/jpeg,image/png,image/webp,.pdf"
                       className="sr-only"
                       disabled={isUploading}
                       onChange={(event) => handleFile(index, event.target.files?.[0])}

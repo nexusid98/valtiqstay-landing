@@ -92,7 +92,13 @@ export async function uploadDocumentFile(
   const res = await fetch(`/api/checkin/${encodeURIComponent(token)}/upload-url`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ guestRef, fileName: file.name }),
+    cache: "no-store",
+    body: JSON.stringify({
+      guestRef,
+      fileName: file.name,
+      fileType: file.type,
+      fileSize: file.size,
+    }),
   });
   if (!res.ok) {
     throw new CheckinError("unknown", `upload-url ${res.status}`);
