@@ -16,6 +16,7 @@ function ErrorScreen({
   code: CheckinErrorCode;
   onRetry: () => void;
 }) {
+  const t = useTranslations("checkin");
 
   let message: string;
   if (code === "invalid_token") message = t("errors.invalidToken");
@@ -62,7 +63,6 @@ function LoadingScreen() {
  *   renders L'Arrivo.
  */
 export function CheckinFlow({ token }: { token: string }) {
-  const t = useTranslations("checkin");
   const currentStep = useCheckInStore((state) => state.currentStep);
   const status = useCheckInStore((state) => state.status);
   const hotel = useCheckInStore((state) => state.hotel);
