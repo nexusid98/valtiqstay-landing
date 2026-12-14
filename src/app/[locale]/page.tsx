@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { ImmersiveHome } from "@/components/home/ImmersiveHome";
 import { getPublicOrigin } from "@/lib/dashboard/origin";
