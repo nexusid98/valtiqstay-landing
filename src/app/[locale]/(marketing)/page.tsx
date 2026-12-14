@@ -100,7 +100,7 @@ export default async function MarketingHomePage() {
       <footer className="marketing-footer">
         <div className="marketing-footer-inner">
           <div>
-            <p className="marketing-brand"><span className="marketing-brand-mark" aria-hidden="true">V</span>VALTIQSTAY</p>
+            <p className="marketing-brand" aria-label="ValtiqStay"><span className="marketing-brand-lockup" aria-hidden="true"><span className="marketing-brand-mark">V</span><span className="marketing-brand-wordmark">valtiqstay</span></span></p>
             <p className="marketing-footer-copy">{t("footer.copyright", { year: new Date().getFullYear() })}</p>
           </div>
           <p className="marketing-footer-tagline">{t("footer.tagline")}</p>
