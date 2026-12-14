@@ -524,12 +524,11 @@
 .hero-node--guest { top: 83%; left: 51%; }
 
 .hero-insight {
-  position: absolute;
-  right: 3%;
-  bottom: 4%;
+  position: relative;
   z-index: 4;
-  width: min(47%, 290px);
+  width: min(58%, 390px);
   min-height: 102px;
+  margin: -14px 0 0 auto;
   padding: 14px 16px;
   border-left: 2px solid var(--color-gold);
   background: linear-gradient(110deg, rgb(10 25 41 / 94%), rgb(10 25 41 / 67%));
@@ -793,7 +792,6 @@
     gap: 26px;
   }
   .hero-title { font-size: clamp(52px, 6vw, 76px); }
-  .hero-insight { width: min(52%, 260px); }
 }
 
 @media (max-width: 850px) {
@@ -878,17 +876,16 @@
   .hero-node-label { font-size: 7px; }
   .hero-node-category { font-size: 6px; }
   .hero-node--hotel { top: 20%; left: 18%; }
-  .hero-node--technology { top: 21%; left: 83%; }
+  .hero-node--technology { top: 21%; left: 78%; }
   .hero-node--guest { top: 82%; left: 51%; }
   .hero-center-orb { width: 34%; }
   .hero-center-kicker { font-size: 6px; }
   .hero-center-title { font-size: 14px; }
   .hero-insight {
-    right: 2%;
-    bottom: 2%;
-    width: 57%;
-    min-height: 92px;
-    padding: 10px 11px;
+    width: min(100%, 390px);
+    min-height: 0;
+    margin: 12px auto 0;
+    padding: 12px 14px;
   }
   .hero-insight-title { font-size: 15px; }
   .hero-insight-description { font-size: 8px; }

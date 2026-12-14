@@ -116,12 +116,13 @@ export function ImmersiveHero() {
                 </button>
               ))}
 
-              <div className="hero-insight" aria-live="polite" aria-atomic="true">
-                <p className="hero-insight-category">{t(`nodes.${activeNode}.category`)}</p>
-                <h2 className="hero-insight-title">{t(`nodes.${activeNode}.title`)}</h2>
-                <p className="hero-insight-description">{t(`nodes.${activeNode}.description`)}</p>
-              </div>
+
             </div>
+          </div>
+          <div className="hero-insight" aria-live="polite" aria-atomic="true">
+            <p className="hero-insight-category">{t(`nodes.${activeNode}.category`)}</p>
+            <h2 className="hero-insight-title">{t(`nodes.${activeNode}.title`)}</h2>
+            <p className="hero-insight-description">{t(`nodes.${activeNode}.description`)}</p>
           </div>
           <p className="hero-interaction-hint">{t("interactionHint")}</p>
         </div>
