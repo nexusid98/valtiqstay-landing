@@ -135,15 +135,14 @@ export function ImmersiveHome() {
               <div className="vs-door-caption">{introStage === "scan" ? (isItalian ? "ACCESSO AUTORIZZATO" : "ACCESS GRANTED") : (isItalian ? "BENVENUTI" : "WELCOME")}</div>
             </div>
           )}
-          <div className="vs-intro-top"><span className="vs-brand"><span className="vs-brand-mark">V</span><span>VALTIQ<span>STAY</span></span></span><button type="button" onClick={skipIntro}>{isItalian ? "SALTA INTRODUZIONE" : "SKIP INTRO"} <span>↗</span></button></div>
+          <div className="vs-intro-top"><span className="vs-brand"><span className="vs-brand-lockup"><span className="vs-brand-mark" aria-hidden="true">V</span><span className="vs-brand-wordmark">valtiqstay</span></span></span><button type="button" onClick={skipIntro}>{isItalian ? "SALTA INTRODUZIONE" : "SKIP INTRO"} <span>↗</span></button></div>
           <div className="vs-intro-progress"><span className={introStage === "arrival" ? "is-current" : "is-complete"} /><span className={introStage === "scan" ? "is-current" : introStage === "opening" ? "is-complete" : ""} /><span className={introStage === "opening" ? "is-current" : ""} /></div>
         </section>
       )}
       <div className={`vs-home-content ${introStage === "done" ? "is-revealed" : ""}`}>
       <header className="vs-nav">
         <Link href={`/${locale}`} className="vs-brand" aria-label="ValtiqStay home">
-          <span className="vs-brand-mark">V</span>
-          <span>VALTIQ<span>STAY</span></span>
+          <span className="vs-brand-lockup"><span className="vs-brand-mark" aria-hidden="true">V</span><span className="vs-brand-wordmark">valtiqstay</span></span>
         </Link>
         <nav className="vs-nav-links" aria-label={isItalian ? "Navigazione principale" : "Main navigation"}>
           <a href="#ecosystem">{isItalian ? "Ecosistema" : "Ecosystem"}</a>
@@ -245,7 +244,7 @@ export function ImmersiveHome() {
         <a className="vs-button-primary" href="mailto:hello@valtiqstay.com">{copy.contact}<span>↗</span></a>
         <div className="vs-closing-mark">V</div>
       </section>
-      <footer className="vs-footer"><Link href={`/${locale}`} className="vs-brand"><span className="vs-brand-mark">V</span><span>VALTIQ<span>STAY</span></span></Link><p>{copy.footer}</p><span>© {new Date().getFullYear()} VALTIQSTAY</span></footer>
+      <footer className="vs-footer"><Link href={`/${locale}`} className="vs-brand"><span className="vs-brand-lockup"><span className="vs-brand-mark" aria-hidden="true">V</span><span className="vs-brand-wordmark">valtiqstay</span></span></Link><p>{copy.footer}</p><span>© {new Date().getFullYear()} VALTIQSTAY</span></footer>
       </div>
     </main>
   );
