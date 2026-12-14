@@ -118,7 +118,7 @@ export function ImmersiveHome() {
         className="vs-hero"
         onPointerMove={moveScene}
         onPointerLeave={() => setPointer({ x: 50, y: 50 })}
-        style={{ "--pointer-x": `${pointer.x}%`, "--pointer-y": `${pointer.y}%` } as CSSProperties}
+        style={{ "--tilt-x": `${(pointer.x - 50) * 0.08}deg`, "--tilt-y": `${(50 - pointer.y) * 0.035}deg` } as CSSProperties}
       >
         <div className="vs-hero-copy">
           <div className="vs-eyebrow"><span />{copy.eyebrow}</div>
