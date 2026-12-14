@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
+import { GrandArrivalIntro } from "@/components/marketing/GrandArrivalIntro";
 import { ImmersiveHero } from "@/components/marketing/ImmersiveHero";
 import { getPublicOrigin } from "@/lib/dashboard/origin";
 import { buildLanguageAlternates, canonicalUrl } from "@/lib/seo/alternates";
@@ -41,6 +42,7 @@ export default async function MarketingHomePage() {
 
   return (
     <>
+      <GrandArrivalIntro />
       <MarketingHeader />
       <main>
         <ImmersiveHero />
