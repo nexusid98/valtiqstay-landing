@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { ImmersiveHero } from "@/components/marketing/ImmersiveHero";
@@ -86,10 +87,10 @@ export default async function MarketingHomePage() {
             <h2 className="section-title" id="hotels-title">{t("hotels.title")}</h2>
             <p className="section-description">{t("hotels.body")}</p>
             <div className="hero-actions">
-              <a className="hero-primary-link" href={`/${locale}/login`}>
+              <Link className="hero-primary-link" href={`/${locale}/login`}>
                 {t("hotels.cta")}
                 <span className="hero-link-arrow" aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
             <p className="hotels-note">{t("hotels.note")}</p>
           </div>
