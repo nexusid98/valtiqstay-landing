@@ -63,7 +63,6 @@ function LoadingScreen() {
  *   renders L'Arrivo.
  */
 export function CheckinFlow({ token }: { token: string }) {
-  const t = useTranslations("checkin");
   const currentStep = useCheckInStore((state) => state.currentStep);
   const status = useCheckInStore((state) => state.status);
   const hotel = useCheckInStore((state) => state.hotel);

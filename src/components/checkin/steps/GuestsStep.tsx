@@ -4,7 +4,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useCheckInStore } from "@/lib/checkin-store";
 import { validateGuest } from "@/lib/checkin/validation";
-import { Field, Select, StepHeading, TextInput, cn } from "../ui";
+import { Field, StepHeading, TextInput, cn } from "../ui";
 
 /** Common nationalities (ISO 3166-1 alpha-3 codes) as a quick-pick list. */
 const NATIONALITY_OPTIONS: Array<[string, string]> = [
