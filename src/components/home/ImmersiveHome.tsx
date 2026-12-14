@@ -116,7 +116,30 @@ export function ImmersiveHome() {
   }
 
   return (
-    <main className="vs-home">
+    <main className={`vs-home ${introStage !== "done" ? "vs-intro-active" : ""}`}>
+      {introStage !== "done" && (
+        <section className={`vs-arrival-intro vs-stage-${introStage}`} aria-label={isItalian ? "Introduzione cinematografica ValtiqStay" : "ValtiqStay cinematic introduction"}>
+          {introStage === "arrival" ? (
+            <>
+              <video className="vs-arrival-video" autoPlay muted playsInline preload="auto" onEnded={() => setIntroStage("scan")} onError={() => setHasArrivalVideo(false)}>
+                <source src="/media/valtiqstay-arrival.mp4" type="video/mp4" />
+              </video>
+              <div className="vs-arrival-fallback" aria-hidden="true"><div className="vs-aerial-hotel"><i /><b /><span /></div><div className="vs-aerial-vignette" /></div>
+              <div className="vs-arrival-caption"><span>VALTIQSTAY PRESENTS</span><strong>THE GRAND ARRIVAL</strong><small>{isItalian ? "UN NUOVO MODO DI VIVERE L’OSPITALITÀ" : "A NEW WAY TO EXPERIENCE HOSPITALITY"}</small></div>
+            </>
+          ) : (
+            <div className="vs-door-scene" aria-hidden="true">
+              <div className="vs-door-architecture"><div className="vs-door-frame"><div className="vs-door-left" /><div className="vs-door-right" /><div className="vs-door-inner-light" /></div></div>
+              {introStage === "scan" && <div className="vs-gold-qr"><div className="vs-qr-corners"><span /><span /><span /><span /></div><div className="vs-qr-pattern">▦</div><div className="vs-qr-scanline" /><small>VALTIQSTAY · SECURE ACCESS</small></div>}
+              {introStage === "opening" && <div className="vs-opening-light" />}
+              <div className="vs-door-caption">{introStage === "scan" ? (isItalian ? "ACCESSO AUTORIZZATO" : "ACCESS GRANTED") : (isItalian ? "BENVENUTI" : "WELCOME")}</div>
+            </div>
+          )}
+          <div className="vs-intro-top"><span className="vs-brand"><span className="vs-brand-mark">V</span><span>VALTIQ<span>STAY</span></span></span><button type="button" onClick={skipIntro}>{isItalian ? "SALTA INTRODUZIONE" : "SKIP INTRO"} <span>↗</span></button></div>
+          <div className="vs-intro-progress"><span className={introStage === "arrival" ? "is-current" : "is-complete"} /><span className={introStage === "scan" ? "is-current" : introStage === "opening" ? "is-complete" : ""} /><span className={introStage === "opening" ? "is-current" : ""} /></div>
+        </section>
+      )}
+      <div className={`vs-home-content ${introStage === "done" ? "is-revealed" : ""}`}>
       <header className="vs-nav">
         <Link href={`/${locale}`} className="vs-brand" aria-label="ValtiqStay home">
           <span className="vs-brand-mark">V</span>
@@ -223,6 +246,7 @@ export function ImmersiveHome() {
         <div className="vs-closing-mark">V</div>
       </section>
       <footer className="vs-footer"><Link href={`/${locale}`} className="vs-brand"><span className="vs-brand-mark">V</span><span>VALTIQ<span>STAY</span></span></Link><p>{copy.footer}</p><span>© {new Date().getFullYear()} VALTIQSTAY</span></footer>
+      </div>
     </main>
   );
 }
