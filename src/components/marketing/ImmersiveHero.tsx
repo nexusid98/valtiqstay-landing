@@ -65,6 +65,7 @@ export function ImmersiveHero() {
 
           <div
             className="hero-orbit-frame"
+            role="group"
             onPointerMove={handlePointerMove}
             onPointerLeave={() => setPointer({ x: 0, y: 0 })}
             aria-label={t("interactionHint")}

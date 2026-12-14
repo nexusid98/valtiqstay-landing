@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { ImmersiveHero } from "@/components/marketing/ImmersiveHero";
