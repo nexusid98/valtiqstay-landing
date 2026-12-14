@@ -1,0 +1,131 @@
+.grand-arrival {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #0a1929;
+  color: #f5f1eb;
+  isolation: isolate;
+}
+
+.grand-arrival-video,
+.grand-arrival-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grand-arrival-video {
+  z-index: -2;
+  object-fit: cover;
+  background: #0a1929;
+}
+
+.grand-arrival-shade {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(5 13 23 / 42%) 0%, transparent 28%, transparent 65%, rgb(5 13 23 / 47%) 100%),
+    linear-gradient(90deg, rgb(5 13 23 / 14%), transparent 48%, rgb(5 13 23 / 10%));
+  pointer-events: none;
+}
+
+.grand-arrival-brand {
+  position: absolute;
+  top: clamp(24px, 4vw, 48px);
+  left: clamp(24px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #f5f1eb;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 35%);
+}
+
+.grand-arrival-mark {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -.08em;
+  line-height: .78;
+}
+
+.grand-arrival-wordmark {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .035em;
+  line-height: 1.15;
+}
+
+.grand-arrival-actions {
+  position: absolute;
+  right: clamp(20px, 4vw, 52px);
+  bottom: clamp(24px, 4vw, 42px);
+  left: clamp(20px, 4vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.grand-arrival-control {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid rgb(245 241 235 / 38%);
+  border-radius: 2px;
+  background: rgb(10 25 41 / 52%);
+  color: #f5f1eb;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.grand-arrival-control:hover,
+.grand-arrival-control:focus-visible {
+  border-color: #c5a15b;
+  background: rgb(10 25 41 / 82%);
+  color: #e4c47f;
+  outline: none;
+}
+
+.grand-arrival-skip {
+  border-color: rgb(197 161 91 / 85%);
+}
+
+.grand-arrival-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #c5a15b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: grand-arrival-progress 10.1s linear forwards;
+}
+
+@keyframes grand-arrival-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .grand-arrival-video { object-fit: contain; }
+  .grand-arrival-actions { align-items: stretch; flex-direction: column; }
+  .grand-arrival-control { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grand-arrival-progress { animation: none; transform: scaleX(1); }
+}
