@@ -20,8 +20,10 @@ export function MarketingHeader() {
     <header className="marketing-header">
       <div className="marketing-header-inner">
         <Link href={`/${locale}`} className="marketing-brand" aria-label={t("brandLabel")}>
-          <span className="marketing-brand-mark" aria-hidden="true">V</span>
-          <span>VALTIQSTAY</span>
+          <span className="marketing-brand-lockup" aria-hidden="true">
+            <span className="marketing-brand-mark">V</span>
+            <span className="marketing-brand-wordmark">valtiqstay</span>
+          </span>
         </Link>
 
         <nav className="marketing-nav" aria-label={t("mainNavigation")}>
