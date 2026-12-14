@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { useLocale, useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { ImmersiveHero } from "@/components/marketing/ImmersiveHero";
 import { getPublicOrigin } from "@/lib/dashboard/origin";
@@ -36,9 +36,8 @@ export async function generateMetadata({
   };
 }
 
-export default function MarketingHomePage() {
-  const locale = useLocale();
-  const t = useTranslations("marketing");
+export default async function MarketingHomePage() {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("marketing")]);
 
   return (
     <>

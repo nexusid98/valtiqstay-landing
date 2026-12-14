@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 /** PWA chrome: navy status bar / title bar on mobile browsers. */
 export const viewport: Viewport = {
-  themeColor: "#081120",
+  themeColor: "#10243A",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

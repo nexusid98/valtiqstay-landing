@@ -24,7 +24,7 @@ export function MarketingHeader() {
           <span>VALTIQSTAY</span>
         </Link>
 
-        <nav className="marketing-nav" aria-label="Main navigation">
+        <nav className="marketing-nav" aria-label={t("mainNavigation")}>
           {links.map((link) => (
             <a key={link.href} href={link.href}>{link.label}</a>
           ))}
@@ -52,7 +52,7 @@ export function MarketingHeader() {
       </div>
 
       {menuOpen ? (
-        <nav id="marketing-mobile-navigation" className="marketing-mobile-nav" aria-label="Mobile navigation">
+        <nav id="marketing-mobile-navigation" className="marketing-mobile-nav" aria-label={t("mobileNavigation")}>
           {links.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}

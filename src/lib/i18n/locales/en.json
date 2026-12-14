@@ -334,7 +334,9 @@
       "hotelAccess": "Hotel access",
       "openMenu": "Open navigation",
       "closeMenu": "Close navigation",
-      "brandLabel": "ValtiqStay homepage"
+      "brandLabel": "ValtiqStay homepage",
+      "mainNavigation": "Main navigation",
+      "mobileNavigation": "Mobile navigation"
     },
     "hero": {
       "eyebrow": "THE HOSPITALITY EXPERIENCE PLATFORM",
