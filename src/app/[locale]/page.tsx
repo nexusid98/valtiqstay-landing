@@ -39,4 +39,6 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage() {\n  return <ImmersiveHome />;\n}
+export default function HomePage() {
+  return <ImmersiveHome />;
+}
