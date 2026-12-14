@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
+import { ImmersiveHome } from "@/components/home/ImmersiveHome";
 import { getPublicOrigin } from "@/lib/dashboard/origin";
 import { buildLanguageAlternates, canonicalUrl } from "@/lib/seo/alternates";
 
@@ -41,14 +40,5 @@ export async function generateMetadata({
 }
 
 export default function HomePage() {
-  const t = useTranslations("home");
-  return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center px-4">
-      <header className="absolute inset-x-0 top-0 flex justify-end px-4 pt-4">
-        <LocaleSwitcher />
-      </header>
-      <h1 className="font-serif text-5xl font-bold text-gold">{t("title")}</h1>
-      <p className="mt-4 text-center text-champagne">{t("tagline")}</p>
-    </main>
-  );
+  return <ImmersiveHome />;
 }
