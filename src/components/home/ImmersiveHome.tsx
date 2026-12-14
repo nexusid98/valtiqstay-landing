@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 
 type Hotspot = "arrival" | "trust" | "experience";
@@ -12,6 +12,25 @@ export function ImmersiveHome() {
   const isItalian = locale === "it";
   const [active, setActive] = useState<Hotspot | null>(null);
   const [pointer, setPointer] = useState({ x: 50, y: 50 });
+  const [introStage, setIntroStage] = useState<"arrival" | "scan" | "opening" | "done">("arrival");
+  const [hasArrivalVideo, setHasArrivalVideo] = useState(true);
+
+  useEffect(() => {
+    if (introStage === "arrival" && !hasArrivalVideo) {
+      const timer = window.setTimeout(() => setIntroStage("scan"), 3800);
+      return () => window.clearTimeout(timer);
+    }
+    if (introStage === "scan") {
+      const timer = window.setTimeout(() => setIntroStage("opening"), 2800);
+      return () => window.clearTimeout(timer);
+    }
+    if (introStage === "opening") {
+      const timer = window.setTimeout(() => setIntroStage("done"), 2300);
+      return () => window.clearTimeout(timer);
+    }
+  }, [introStage, hasArrivalVideo]);
+
+  const skipIntro = () => setIntroStage("done");
 
   const copy = isItalian
     ? {
