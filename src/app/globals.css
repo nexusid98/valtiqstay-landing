@@ -110,7 +110,7 @@
 .vs-scene-label{font-size:8px;letter-spacing:.2em;color:#d4af37;margin:0 0 13px 4px}
 .vs-scene{height:min(67vw,650px);min-height:440px;position:relative;perspective:1150px;overflow:hidden;background:radial-gradient(ellipse at 52% 56%,rgba(207,163,91,.19),transparent 52%),#101a27;border:1px solid rgba(232,220,200,.18);box-shadow:0 35px 100px rgba(0,0,0,.42);isolation:isolate}
 .vs-scene:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(8,17,32,.2),transparent 35%,transparent 75%,rgba(8,17,32,.3)),linear-gradient(0deg,rgba(8,17,32,.55),transparent 28%,transparent 72%,rgba(8,17,32,.16))}
-.vs-room{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc((50% - var(--pointer-y)) * .035)) rotateY(calc((var(--pointer-x) - 50%) * .09));transition:transform .35s ease-out}
+.vs-room{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));transition:transform .35s ease-out}
 .vs-room-back{position:absolute;left:15%;right:14%;top:9%;height:62%;background:linear-gradient(110deg,#5b4838,#9a7a5c 43%,#4a3b31);transform:translateZ(-90px);box-shadow:inset 0 0 100px rgba(0,0,0,.48)}
 .vs-room-left{position:absolute;left:0;top:8%;width:17%;height:76%;clip-path:polygon(0 0,100% 12%,100% 100%,0 82%);background:linear-gradient(100deg,#111b25,#3b3028);transform:translateZ(-40px)}
 .vs-room-right{position:absolute;right:0;top:8%;width:17%;height:76%;clip-path:polygon(0 12%,100% 0,100% 82%,0 100%);background:linear-gradient(260deg,#111923,#51402f);transform:translateZ(-40px)}
