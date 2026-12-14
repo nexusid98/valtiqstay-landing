@@ -12,7 +12,7 @@
     },
     "meta": {
       "titleTemplate": "ValtiqStay — %s",
-      "defaultDescription": "Check-in digitale conforme Alloggiati Web per hotel italiani."
+      "defaultDescription": "Un ecosistema di tecnologia per l'ospitalità che connette strutture ricettive, ospiti e servizi digitali."
     },
     "notFound": {
       "title": "Pagina non trovata",
@@ -26,9 +26,9 @@
     }
   },
   "home": {
-    "title": "ValtiqStay",
-    "tagline": "Ospitalità di lusso, semplificata.",
-    "description": "Check-in digitale per hotel italiani: l'ospite scansiona un QR code, registra i propri documenti dal telefono e l'hotel ottiene l'export conforme ad Alloggiati Web."
+    "title": "Ospitalità, connessa per design | ValtiqStay",
+    "tagline": "Il futuro dell’ospitalità è connesso.",
+    "description": "ValtiqStay sta costruendo un ecosistema tecnologico per l’ospitalità che avvicina strutture ricettive, ospiti e servizi digitali."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -324,6 +324,96 @@
       "progress": "Avanzamento del check-in",
       "close": "Chiudi",
       "loading": "Caricamento"
+    }
+  },
+  "marketing": {
+    "nav": {
+      "ecosystem": "Ecosistema",
+      "approach": "Il nostro approccio",
+      "forHotels": "Per gli hotel",
+      "hotelAccess": "Accesso hotel",
+      "openMenu": "Apri navigazione",
+      "closeMenu": "Chiudi navigazione",
+      "brandLabel": "Homepage ValtiqStay"
+    },
+    "hero": {
+      "eyebrow": "THE HOSPITALITY EXPERIENCE PLATFORM",
+      "headlineBefore": "Il futuro dell’",
+      "headlineAccent": "ospitalità",
+      "headlineAfter": "è connesso.",
+      "body": "Stiamo costruendo un ecosistema connesso che avvicina le operazioni alberghiere, il percorso degli ospiti e i servizi digitali in un’unica relazione più intelligente.",
+      "primaryCta": "Scopri l’ecosistema",
+      "secondaryCta": "Accesso hotel",
+      "stageEyebrow": "UN ECOSISTEMA INTERATTIVO",
+      "stageTitle": "Un’unica esperienza connessa",
+      "centerKicker": "CONNECTED BY DESIGN",
+      "centerTitle": "HOSPITALITY",
+      "interactionHint": "Seleziona un punto per scoprire come si connette l’ecosistema.",
+      "scroll": "SCOPRI SCORRENDO",
+      "nodes": {
+        "hotel": {
+          "label": "HOTEL",
+          "category": "OPERATIVITÀ",
+          "title": "Ogni soggiorno, più connesso.",
+          "description": "Avviciniamo le informazioni degli ospiti ai flussi di lavoro della reception, con una tecnologia pensata intorno alle esigenze dell’ospitalità."
+        },
+        "guest": {
+          "label": "OSPITI",
+          "category": "ESPERIENZA",
+          "title": "Un percorso più fluido per l’ospite.",
+          "description": "Creiamo continuità prima, durante e dopo il soggiorno, con punti di contatto più chiari tra ospiti e struttura."
+        },
+        "technology": {
+          "label": "TECNOLOGIA",
+          "category": "INTEGRAZIONE",
+          "title": "Tecnologie che dialogano tra loro.",
+          "description": "Colleghiamo le esperienze digitali ai sistemi e ai servizi già utilizzati dalle imprese dell’ospitalità."
+        }
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "L’ECOSISTEMA VALTIQSTAY",
+      "title": "Un percorso. Tre dimensioni connesse.",
+      "body": "ValtiqStay nasce come piattaforma modulare: ogni modulo affronta una dimensione diversa dell’ospitalità, contribuendo a un’unica esperienza connessa.",
+      "connect": {
+        "number": "01",
+        "name": "Connect",
+        "stage": "FOCUS MVP",
+        "description": "Le fondamenta operative: pre-check-in, informazioni sugli ospiti e connessioni più strette con i sistemi alberghieri."
+      },
+      "experience": {
+        "number": "02",
+        "name": "Experience",
+        "stage": "FASE SUCCESSIVA",
+        "description": "Punti di contatto e servizi digitali per rendere il percorso dell’ospite più personale e continuo."
+      },
+      "trust": {
+        "number": "03",
+        "name": "Trust",
+        "stage": "VISIONE FUTURA",
+        "description": "Un livello di feedback e fiducia reciproca pensato per rafforzare il rapporto tra ospiti e strutture."
+      }
+    },
+    "approach": {
+      "eyebrow": "UN MODO DIVERSO DI VIVERE L’OSPITALITÀ",
+      "title": "La tecnologia deve connettere l’esperienza, non frammentarla.",
+      "body": "L’ospitalità vive di relazioni: tra persone, luoghi, operazioni e sistemi. ValtiqStay è progettata per riunire questi elementi in un ecosistema digitale coerente.",
+      "points": {
+        "one": "Al centro le persone",
+        "two": "Modulare per progettazione",
+        "three": "Pensato per l’interoperabilità"
+      }
+    },
+    "hotels": {
+      "eyebrow": "PER LE IMPRESE DELL’OSPITALITÀ",
+      "title": "Una tecnologia progettata intorno alla realtà operativa degli hotel.",
+      "body": "Una relazione digitale più chiara con gli ospiti, supportata da strumenti che possono evolvere insieme alla struttura e al suo panorama tecnologico.",
+      "cta": "Accedi all’area hotel",
+      "note": "L’area operativa è riservata al personale autorizzato delle strutture."
+    },
+    "footer": {
+      "tagline": "Tecnologia innovativa per l’ospitalità.",
+      "copyright": "© {year} ValtiqStay. Tutti i diritti riservati."
     }
   }
 }

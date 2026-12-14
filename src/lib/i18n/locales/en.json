@@ -12,7 +12,7 @@
     },
     "meta": {
       "titleTemplate": "ValtiqStay — %s",
-      "defaultDescription": "Alloggiati Web-compliant digital check-in for Italian hotels."
+      "defaultDescription": "An evolving hospitality technology ecosystem connecting hotels, guests and digital services."
     },
     "notFound": {
       "title": "Page not found",
@@ -26,9 +26,9 @@
     }
   },
   "home": {
-    "title": "ValtiqStay",
-    "tagline": "Luxury hospitality, simplified.",
-    "description": "Digital check-in for Italian hotels: guests scan a QR code, register their documents from their phone, and the hotel gets a compliant Alloggiati Web export."
+    "title": "Hospitality, connected by design | ValtiqStay",
+    "tagline": "The future of hospitality is connected.",
+    "description": "ValtiqStay is building an evolving hospitality technology ecosystem that brings hotels, guests and digital services closer together."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -324,6 +324,96 @@
       "progress": "Check-in progress",
       "close": "Close",
       "loading": "Loading"
+    }
+  },
+  "marketing": {
+    "nav": {
+      "ecosystem": "Ecosystem",
+      "approach": "Our approach",
+      "forHotels": "For hotels",
+      "hotelAccess": "Hotel access",
+      "openMenu": "Open navigation",
+      "closeMenu": "Close navigation",
+      "brandLabel": "ValtiqStay homepage"
+    },
+    "hero": {
+      "eyebrow": "THE HOSPITALITY EXPERIENCE PLATFORM",
+      "headlineBefore": "The future of",
+      "headlineAccent": "hospitality",
+      "headlineAfter": "is connected.",
+      "body": "We are building a connected ecosystem that brings hotel operations, guest journeys and digital services into a more intelligent relationship.",
+      "primaryCta": "Explore the ecosystem",
+      "secondaryCta": "Hotel access",
+      "stageEyebrow": "AN INTERACTIVE ECOSYSTEM",
+      "stageTitle": "One connected experience",
+      "centerKicker": "CONNECTED BY DESIGN",
+      "centerTitle": "HOSPITALITY",
+      "interactionHint": "Select a point to discover how the ecosystem connects.",
+      "scroll": "SCROLL TO DISCOVER",
+      "nodes": {
+        "hotel": {
+          "label": "HOTELS",
+          "category": "OPERATIONS",
+          "title": "Every stay, more connected.",
+          "description": "Bring guest information and front-desk workflows closer together, with technology designed around the way hospitality works."
+        },
+        "guest": {
+          "label": "GUESTS",
+          "category": "EXPERIENCE",
+          "title": "A more seamless guest journey.",
+          "description": "Create continuity before, during and after the stay, with clearer touchpoints between guests and the property."
+        },
+        "technology": {
+          "label": "TECHNOLOGY",
+          "category": "INTEGRATION",
+          "title": "Technology that works together.",
+          "description": "Connect digital experiences with the systems and services that hospitality businesses already use."
+        }
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "THE VALTIQSTAY ECOSYSTEM",
+      "title": "One journey. Three connected dimensions.",
+      "body": "ValtiqStay is conceived as a modular platform: each module addresses a different part of hospitality, while contributing to one connected experience.",
+      "connect": {
+        "number": "01",
+        "name": "Connect",
+        "stage": "MVP FOCUS",
+        "description": "The operational foundation: pre-check-in, guest information and closer connections with hotel systems."
+      },
+      "experience": {
+        "number": "02",
+        "name": "Experience",
+        "stage": "NEXT PHASE",
+        "description": "Digital touchpoints and services that make the guest journey more personal and continuous."
+      },
+      "trust": {
+        "number": "03",
+        "name": "Trust",
+        "stage": "FUTURE VISION",
+        "description": "A reciprocal feedback and trust layer designed to strengthen the relationship between guests and properties."
+      }
+    },
+    "approach": {
+      "eyebrow": "A DIFFERENT WAY TO THINK ABOUT HOSPITALITY",
+      "title": "Technology should connect the experience — not fragment it.",
+      "body": "Hospitality runs on relationships: between people, places, operations and systems. ValtiqStay is being designed to bring those elements into one coherent digital ecosystem.",
+      "points": {
+        "one": "Human-centred",
+        "two": "Modular by design",
+        "three": "Built for interoperability"
+      }
+    },
+    "hotels": {
+      "eyebrow": "FOR HOSPITALITY BUSINESSES",
+      "title": "Designed around the realities of hotel operations.",
+      "body": "A clearer digital relationship with guests, supported by tools that can evolve alongside the property and its technology landscape.",
+      "cta": "Access the hotel area",
+      "note": "The operational area is reserved for authorised hotel staff."
+    },
+    "footer": {
+      "tagline": "Innovative hospitality technology.",
+      "copyright": "© {year} ValtiqStay. All rights reserved."
     }
   }
 }

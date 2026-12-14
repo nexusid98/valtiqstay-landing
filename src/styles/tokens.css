@@ -1,32 +1,31 @@
 @layer base {
   :root {
-    /* Navy scale — anchored on Stitch Deep Navy #081120 */
-    --color-navy-50: #eef2f8;
-    --color-navy-100: #d8e0ec;
-    --color-navy-200: #b0c0d6;
-    --color-navy-300: #849ab9;
-    --color-navy-400: #587397;
-    --color-navy-500: #3b5374;
-    --color-navy-600: #2b3d58;
-    --color-navy-700: #1e2c42;
-    --color-navy-800: #141f31;
-    --color-navy-900: #0d1624;
-    --color-navy-950: #081120;
-    --color-navy: #081120;
-    /* Gold scale — anchored on Stitch Luxury Gold #D4AF37 */
-    --color-gold-lighter: #f2e6bb;
-    --color-gold-light: #e3c96f;
-    --color-gold: #d4af37;
-    --color-gold-dark: #b3922c;
-    --color-gold-darker: #8a6f1f;
-    /* Champagne scale — everyday UI accent */
-    --color-champagne-lighter: #f7f2e8;
-    --color-champagne-light: #f0e8d8;
-    --color-champagne: #e8dcc8;
-    --color-champagne-dark: #d4c4a8;
-    --color-champagne-darker: #c0ac8c;
-    /* Typography CSS variables (--font-serif / --font-sans) are owned by
-       next/font/google in src/app/layout.tsx — they are set on <body> there
-       so the type is always self-hosted and never falls back silently. */
+    /* ValtiqStay brand palette */
+    --color-navy-50: #eef2f6;
+    --color-navy-100: #dce4ec;
+    --color-navy-200: #bdcbd9;
+    --color-navy-300: #91a6bb;
+    --color-navy-400: #647f9b;
+    --color-navy-500: #45627f;
+    --color-navy-600: #304b66;
+    --color-navy-700: #203b55;
+    --color-navy-800: #172f47;
+    --color-navy-900: #10243a;
+    --color-navy-950: #0a1929;
+    --color-navy: #10243a;
+
+    --color-gold-lighter: #f1e5c9;
+    --color-gold-light: #ddc48f;
+    --color-gold: #c5a15b;
+    --color-gold-dark: #a88443;
+    --color-gold-darker: #80632f;
+
+    --color-champagne-lighter: #fbf8f2;
+    --color-champagne-light: #f7f1e7;
+    --color-champagne: #f3ebdd;
+    --color-champagne-dark: #e4d8c4;
+    --color-champagne-darker: #cdbd9f;
+
+    --color-black: #111111;
   }
 }
