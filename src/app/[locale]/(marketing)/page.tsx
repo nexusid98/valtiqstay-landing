@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { ImmersiveHero } from "@/components/marketing/ImmersiveHero";
@@ -37,6 +37,7 @@ export async function generateMetadata({
 }
 
 export default function MarketingHomePage() {
+  const locale = useLocale();
   const t = useTranslations("marketing");
 
   return (
@@ -87,7 +88,7 @@ export default function MarketingHomePage() {
             <h2 className="section-title" id="hotels-title">{t("hotels.title")}</h2>
             <p className="section-description">{t("hotels.body")}</p>
             <div className="hero-actions">
-              <a className="hero-primary-link" href="/it/login">
+              <a className="hero-primary-link" href={`/${locale}/login`}>
                 {t("hotels.cta")}
                 <span className="hero-link-arrow" aria-hidden="true">↗</span>
               </a>
